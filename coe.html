@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clarity Hub - Your Mood Journal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+
+        <section id="landing-page" class="view active">
+            <h1 class="logo-landing">Clarity Hub</h1>
+            <p class="tagline">Track your emotions, find your balance.</p>
+            <button id="start-tracking-btn" class="primary-btn landing-btn">Start Tracking</button>
+        </section>
+
+        <section id="tracker-page" class="view hidden">
+            
+            <header>
+                <h1 class="logo">Clarity Hub</h1>
+                <p id="current-date"></p>
+                <nav class="tabs">
+                    <button class="tab-btn active" data-tab="log">Log Mood</button>
+                    <button class="tab-btn" data-tab="insights">Insights</button>
+                    <button class="tab-btn" data-tab="capsule">Time Capsule</button>
+                    <button class="tab-btn" data-tab="chatbot">AI Chatbot</button>
+                </nav>
+            </header>
+
+            <div id="log-tab" class="tab-content active-tab-content">
+                <h2>Log Your Day</h2>
+                
+                <div class="mood-selector" id="mood-selector">
+                    <button class="mood-btn" data-mood="happy" data-emoji="😊">😊 Happy</button>
+                    <button class="mood-btn" data-mood="calm" data-emoji="😌">😌 Calm</button>
+                    <button class="mood-btn" data-mood="neutral" data-emoji="😐">😐 Neutral</button>
+                    <button class="mood-btn" data-mood="sad" data-emoji="😢">😢 Sad</button>
+                    <button class="mood-btn" data-mood="stressed" data-emoji="😟">😟 Stressed</button>
+                    <button class="mood-btn" data-mood="excited" data-emoji="🤩">🤩 Excited</button>
+                    <button class="mood-btn" data-mood="angry" data-emoji="😡">😡 Angry</button>
+                </div>
+                
+                <textarea id="journal-input" placeholder="What made today feel this way? Write your thoughts here..."></textarea>
+                
+                <button id="save-mood-btn" class="primary-btn">Save Entry</button>
+                <p id="save-message" class="hidden success-msg">Entry Saved!</p>
+            </div>
+
+            <div id="insights-tab" class="tab-content hidden">
+                <aside id="insights-section">
+                    
+                    <div class="card affirmation-card">
+                        <h3>Affirmation for Today ✨</h3>
+                        <p id="affirmation-message">I am capable of handling whatever comes my way.</p>
+                    </div>
+
+                    <div class="card history-card">
+                        <h3>7-Day Mood Trend (Mood Chart)</h3>
+                        <div id="mood-trend-container">
+                            <p class="placeholder-text">Log a few days to see your trend!</p>
+                        </div>
+                    </div>
+
+                    <div class="card motivational-card">
+                        <h3>Motivational Tip 💡</h3>
+                        <p id="motivational-content">Take a moment for three deep, slow breaths right now. You've got this.</p>
+                        <button id="new-tip-btn" class="secondary-btn">Get New Tip</button>
+                    </div>
+
+                </aside>
+            </div>
+
+            <div id="capsule-tab" class="tab-content hidden">
+                 <div class="time-capsule-box card">
+                    <h3>Time Capsule Message 🚀</h3>
+                    <p>Write a message for your future self to read on a better day.</p>
+                    <textarea id="capsule-input" placeholder="Dear Future Me, don't forget..."></textarea>
+                    <button id="save-capsule-btn" class="secondary-btn">Seal Capsule</button>
+                    <div id="capsule-output" class="hidden">
+                        <h4>Your Sealed Message:</h4>
+                        <p>Sealed on: <span id="capsule-date"></span></p>
+                        <p id="capsule-text"></p>
+                    </div>
+                </div>
+                
+            </div>
+            <!-- 🤖 Chatbot Tab -->
+<div id="chatbot-tab" class="tab-content hidden">
+    <div class="chatbot-card card">
+        <h3>AI Chatbot 🤖</h3>
+        <p>Talk about your mood or ask for tips!</p>
+
+        <div id="chat-container">
+            <ul id="chat-history" class="chat-history"></ul>
+            <div class="chat-input-area">
+                <textarea id="chat-user-input" placeholder="Type your message..." rows="2"></textarea>
+                <button id="chat-send-btn" class="primary-btn">Send</button>
+            </div>
+        </div>
+    </div>
+</div>
+            
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
